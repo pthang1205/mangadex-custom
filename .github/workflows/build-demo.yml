@@ -20,9 +20,13 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Build extension
+      - name: Fix Kotlin formatting
         run: |
           chmod +x gradlew
+          ./gradlew :src:vi:demosource:spotlessApply
+
+      - name: Build extension
+        run: |
           ./gradlew :src:vi:demosource:assembleRelease
 
       - uses: actions/upload-artifact@v4
