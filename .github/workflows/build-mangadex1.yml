@@ -1,0 +1,38 @@
+name: Build MangaDex
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build MangaDex
+        run: |
+          chmod +x gradlew
+          ./gradlew :src:all:mangadex:assembleRelease
+
+      - name: Upload extension
+        uses: actions/upload-artifact@v4
+        with:
+          name: MangaDex-Extension
+          path: |
+            src/all/mangadex/build/outputs/**/*.apk
+            src/all/mangadex/build/outputs/**/*.jar
+          if-no-files-found: error
