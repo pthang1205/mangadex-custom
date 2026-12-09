@@ -1,12 +1,12 @@
 package eu.kanade.tachiyomi.extension.vi.demosource
 
 import eu.kanade.tachiyomi.source.model.FilterList
-import eu.kanade.tachiyomi.source.model.MangasPage
-import eu.kanade.tachiyomi.source.model.Page
-import eu.kanade.tachiyomi.source.model.SChapter
-import eu.kanade.tachiyomi.source.model.SManga
 import keiyoushi.annotation.Source
 import keiyoushi.source.KeiSource
+import keiyoushi.source.model.MangasPage
+import keiyoushi.source.model.Page
+import keiyoushi.source.model.SChapter
+import keiyoushi.source.model.SManga
 import keiyoushi.source.model.SMangaUpdate
 
 @Source
@@ -24,18 +24,20 @@ abstract class DemoSource : KeiSource() {
     }
 
     override suspend fun getPopularMangaList(
-        page: Int
-    ): MangasPage =
-        MangasPage(listOf(demoManga()), false)
+        page: Int,
+    ): MangasPage = MangasPage(
+        listOf(demoManga()),
+        false,
+    )
 
     override suspend fun getLatestMangaList(
-        page: Int
+        page: Int,
     ): MangasPage = getPopularMangaList(page)
 
     override suspend fun getSearchMangaList(
         page: Int,
         query: String,
-        filters: FilterList
+        filters: FilterList,
     ): MangasPage {
         val results = listOf(demoManga()).filter {
             it.title.contains(query, ignoreCase = true)
@@ -47,7 +49,7 @@ abstract class DemoSource : KeiSource() {
         manga: SManga,
         chapters: List<SChapter>,
         fetchDetails: Boolean,
-        fetchChapters: Boolean
+        fetchChapters: Boolean,
     ): SMangaUpdate {
         val chapter = SChapter.create().apply {
             name = "Chapter 1"
@@ -57,14 +59,13 @@ abstract class DemoSource : KeiSource() {
 
         return SMangaUpdate(
             demoManga(),
-            listOf(chapter)
+            listOf(chapter),
         )
     }
 
     override suspend fun getPageList(
-        chapter: SChapter
-    ): List<Page> =
-        (0..2).map {
-            Page(it, imageUrl = demoImage)
-        }
+        chapter: SChapter,
+    ): List<Page> = (0..2).map {
+        Page(it, imageUrl = demoImage)
+    }
 }
